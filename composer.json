@@ -21,6 +21,5 @@
     "bin": [
         "bin/ddev-project-menu"
     ],
-    "minimum-stability": "dev",
     "prefer-stable": true
 }
