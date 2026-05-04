@@ -54,13 +54,11 @@ class InteractiveMenu
         $this->hideCursor();
 
         // Title (figlet already rendered and colored in Application)
-        echo $this->title;
+        echo implode("\n", array_map(fn($l) => ' ' . $l, explode("\n", rtrim($this->title)))) . "\n\n";
 
         [$termWidth, $termHeight] = $this->terminalSize();
         $leftWidth  = (int)($termWidth * 0.40);
         $rightWidth = $termWidth - $leftWidth - 3; // 3 for " │ "
-
-        $this->renderBorderTop($leftWidth, $rightWidth);
 
         $groups = $this->groupItems();
         $flatList = $this->buildFlatList($groups);
@@ -98,20 +96,9 @@ class InteractiveMenu
                 $leftPart = $this->padRight('', $leftWidth);
             }
 
-            echo '│' . $leftPart . '│ ' . $this->padRight($helpLine, $rightWidth) . "\n";
+            echo $leftPart . '  ' . $this->padRight($helpLine, $rightWidth) . "\n";
         }
 
-        $this->renderBorderBottom($leftWidth, $rightWidth);
-    }
-
-    private function renderBorderTop(int $left, int $right): void
-    {
-        echo '├' . str_repeat('─', $left) . '┬' . str_repeat('─', $right + 2) . "┤\n";
-    }
-
-    private function renderBorderBottom(int $left, int $right): void
-    {
-        echo '└' . str_repeat('─', $left) . '┴' . str_repeat('─', $right + 2) . "┘\n";
     }
 
     /** @return array<int, array{type: string, label?: string, item?: MenuItem}> */
