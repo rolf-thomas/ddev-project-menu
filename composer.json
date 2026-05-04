@@ -1,0 +1,26 @@
+{
+    "name": "rolf-thomas/ddev-project-menu",
+    "description": "Interactive TUI menu for DDEV projects to run shell scripts from the terminal",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Rolf Langer",
+            "email": "github@rolf-thomas.de"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "php-tui/php-tui": "^0.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "RolfThomas\\DdevProjectMenu\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/ddev-project-menu"
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
